@@ -1,0 +1,43 @@
+{
+  "strategy_name": "跨市場 4 微期貨動態防禦 CTA (70% 專戶 + 30% 全天候核心)",
+  "lock_date": "2026-12-06",
+  "anchor_close_date": "2026-12-04",
+  "total_capital_twd": 3000000,
+  "sleeve_weight": 0.70,
+  "sigma_target": 0.40,
+  "margin_cap": 0.75,
+  "primary_mode": "4_micro",
+  "primary_assets": ["TX", "QQQ", "GLD", "DBC"],
+  "benchmark_5mkt_assets": ["TX", "QQQ", "GLD", "TLT", "DBC"],
+  "core_weights": {
+    "SPY": 0.40,
+    "0050": 0.20,
+    "IEF": 0.25,
+    "GLD": 0.15
+  },
+  "frozen_params": {
+    "e1_breakout_len": 15,
+    "e1_atr_stop_k": 3.0,
+    "e1_atr_ratio_th": 0.85,
+    "e1_squeeze_lookback": 5,
+    "e2_rsi_th": 10,
+    "e2_exit_sma": 12,
+    "e2_max_hold": 10,
+    "e3_fast_sma": 25,
+    "e3_slow_sma": 80,
+    "def_short_sma200": true,
+    "def_short_weight": 0.50,
+    "sleeve_target_vol": 0.10,
+    "sleeve_l_max": 2.0,
+    "sleeve_rv_floor": 0.05,
+    "port_rv_floor": 0.035,
+    "rebal_deadband": 0.10,
+    "rebal_frequency": "annual_year_end"
+  },
+  "health_guardrails": {
+    "warning_mdd_pct": -32.0,
+    "critical_mdd_pct": -42.0,
+    "expected_long_run_cagr_pct": 32.9,
+    "expected_long_run_sharpe": 1.08
+  }
+}
