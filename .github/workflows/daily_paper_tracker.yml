@@ -1,0 +1,45 @@
+name: Daily Paper-Trading & OOT Strategy Tracker
+
+on:
+  schedule:
+    # Mon-Fri 23:30 UTC == Tue-Sat 07:30 Taipei Time (after US close, before TAIFEX 08:45 open)
+    - cron: "30 23 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-and-notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run frozen OOT strategy update & generate mobile dashboard
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          PAGES_URL: ${{ secrets.PAGES_URL }}
+        run: python update_tracker.py
+
+      - name: Commit updated state and mobile dashboard
+        run: |
+          git config user.name "oot-tracker-bot"
+          git config user.email "oot-tracker-bot@users.noreply.github.com"
+          git add state/ docs/index.html
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: daily OOT tracker update [skip ci]"
+            git push
+          else
+            echo "No state changes to commit."
+          fi
